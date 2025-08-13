@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>🌾 AI Agricultural Advisor</title>
+<link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>🌾 AI‑Powered Agri Advisor</h1>
+
+        <!-- CSV Upload -->
+        <h3>Upload Local CSV Data</h3>
+        <form id="uploadForm">
+            <input type="file" id="csvFile" name="file" accept=".csv" required />
+            <select id="dataType">
+                <option value="weather">Weather Data</option>
+                <option value="crop">Crop Recommendations</option>
+                <option value="market">Market Prices</option>
+                <option value="finance">Finance Schemes</option>
+                <option value="policy">Policy Details</option>
+            </select>
+            <button type="submit">Upload</button>
+        </form>
+
+        <hr />
+
+        <!-- Query Section -->
+        <h3>Ask Your Question</h3>
+        <textarea id="query" rows="3" placeholder="E.g., Kal Barabanki mein barish hogi kya?"></textarea>
+        <br />
+        <select id="lang">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+        </select>
+        <button onclick="askQuery()">Ask</button>
+
+        <pre id="result"></pre>
+    </div>
+
+<script>
+document.getElementById("uploadForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    let fileInput = document.getElementById("csvFile");
+    let dataType = document.getElementById("dataType").value;
+    if (!fileInput.files.length) {
+        alert("Please choose a CSV file");
+        return;
+    }
+    let formData = new FormData();
+    formData.append("file", fileInput.files[0]);
+    formData.append("data_type", dataType);
+
+    const res = await fetch("/upload", { method: "POST", body: formData });
+    const data = await res.json();
+    alert(`Upload status: ${data.status} | Rows: ${data.rows || 0}`);
+});
+
+async function askQuery() {
+    let query = document.getElementById("query").value.trim();
+    let lang = document.getElementById("lang").value;
+    if (!query) {
+        alert("Please enter a question");
+        return;
+    }
+    document.getElementById("result").textContent = "Loading...";
+    try {
+        const res = await fetch(`/ask?query=${encodeURIComponent(query)}&lang=${lang}`);
+        const data = await res.json();
+        if (data.error) {
+            document.getElementById("result").textContent = `Error: ${data.error}\nFallback: ${data.fallback}`;
+        } else {
+            document.getElementById("result").textContent =
+`Query: ${data.query}
+Intent: ${data.intent}
+Entities: ${JSON.stringify(data.entities)}
+Answer: ${data.answer}
+Explanation: ${data.explanation}
+Sources: ${data.sources.join(", ")}`;
+        }
+    } catch (err) {
+        document.getElementById("result").textContent = "Error connecting to server.";
+    }
+}
+</script>
+</body>
+</html>

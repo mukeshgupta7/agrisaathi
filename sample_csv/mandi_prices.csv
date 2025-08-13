@@ -1,0 +1,5 @@
+commodity,variety,market,state,min_price,modal_price,max_price,arrival_date
+Onion,Red,Lasalgaon,Maharashtra,1400,1600,1800,2024-08-01
+Tomato,Hybrid,Kolar,Karnataka,800,1200,1500,2024-08-01
+Wheat,Durum,Karnal,Haryana,2100,2400,2600,2024-08-01
+

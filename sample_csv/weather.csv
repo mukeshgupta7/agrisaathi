@@ -1,0 +1,5 @@
+date,location,temp_c,humidity,condition
+2024-08-01,Pune,28,70,partly cloudy
+2024-08-02,Pune,27,75,light rain
+2024-08-01,Delhi,35,45,sunny
+

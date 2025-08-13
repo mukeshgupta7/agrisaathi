@@ -1,0 +1,9 @@
+{
+  "generic": "Service is offline. Upload a CSV for the domain or configure API keys.",
+  "weather": "Weather service offline. Upload weather.csv or set OPENWEATHER_API_KEY.",
+  "crop": "Crop advisory offline. Upload crop.csv.",
+  "market": "Market prices offline. Upload mandi_prices.csv or set AGMARKNET_API_KEY.",
+  "finance": "Finance schemes offline. Upload finance.csv.",
+  "policy": "Policy info offline. Upload policy.csv."
+}
+
